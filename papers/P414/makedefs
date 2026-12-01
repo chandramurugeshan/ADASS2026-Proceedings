@@ -2,6 +2,6 @@
 P = P414
 V = 1
 A = Murugeshan
-E = you@example.edu
+E = chandra.murugeshan@uwa.edu.au
 # your figures, named P414_f1.eps, P414_f2.png, ...
 FIGS = $(filter-out P414_inc.tex,$(wildcard P414_*))
