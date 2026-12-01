@@ -1,232 +1,117 @@
-% This is the ADASS_template.tex LaTeX file, 24 Oct 2025.
-% It is based on the ASP general author template file, but modified to reflect the specific
-% requirements of the ADASS proceedings.
-
-% This is the aspauthor.tex LaTeX file
-% Copyright 2021, Astronomical Society of the Pacific Conference Series
-% Revision:  29 November 2021
-
-% To compile, at the command line positioned at this folder, type:
-% pdflatex ADASS_template
-% pdflatex ADASS_template
-% This will create a file called ADASS_template.pdf
-
+% ADASS proceedings manuscript, first draft based on supplied P414 template.
+% NOTE: Replace author metadata / acknowledgements and verify technical details.
+% Use only the conference style package as required by the template.
 \documentclass[11pt,twoside]{article}
-
-% Do NOT use ANY packages other than asp2023. 
 \usepackage{asp2023}
-
+\usepackage{subcaption}
 \aspSuppressVolSlug
 \resetcounters
-
-% References must all use BibTeX entries in a .bibfile.
-% References must be cited in the text using \citet{} or \citep{}.
-% Do not use \cite{}.
-% See ManuscriptInstructions.pdf for more details
 \bibliographystyle{asp2021}
-
-% The ``markboth'' line sets up the running heads for the paper.
-% 1 author: "Surname"
-% 2 authors: "Surname1 and Surname2"
-% 3 authors: "Surname1, Surname2, and Surname3"
-% >3 authors: "Surname1 et al."
-% Replace ``Short Title'' with the actual paper title, shortened if necessary.
-% Use mixed case type for the shortened title
-% Ensure shortened title does not cause an overfull hbox LaTeX error
-% See ASPmanual2010.pdf 2.1.4  and ManuscriptInstructions.pdf for more details
-\markboth{Author1, Author2, and Author3}{Short Title}
+\markboth{Murugeshan and Collier}{Reproducible radio continuum spectral mapping}
 
 \begin{document}
+\title{A reproducible workflow for multi-frequency radio continuum spectral mapping}
 
-\title{ADASS Author Template with Long Title}
+\author{Chandra~Murugeshan,$^1$ and Jordan~Collier$^{2,3,4}$}
 
-% Note the position of the comma between the author name and the 
-% affiliation number.
-% Authors surnames should come after first names or initials, eg John Smith, or J. Smith.
-% Author names should be separated by commas.
-% The final author should be preceded by "and".
-% Affiliations should not be repeated across multiple \affil commands. If several
-% authors share an affiliation this should be in a single \affil which can then
-% be referenced for several author names. If only one affiliation, no footnotes are needed.
-% See ManuscriptInstructions.pdf and ASP's manual2010.pdf 3.1.4 for more details
-\author{Sample~Author1,$^1$ Sample~Author2,$^2$ and Sample~Author3$^2$}
-\affil{$^1$Institution Name, Institution City, State/Province, Country; \email{AuthorEmail@email.edu}}
-\affil{$^2$Institution Name, Institution City, State/Province, Country}
+\affil{$^1$Australian SKA Regional Centre (AusSRC), University of Western Australia, 35 Stirling Highway, Crawley, WA 6009, Australia}
 
-% This section is for ADS Processing.  There must be one line per author. paperauthor has 9 arguments.
-\paperauthor{Sample~Author1}{Author1Email@email.edu}{ORCID_Or_Blank}{Author1 Institution}{Author1 Department}{City}{State/Province}{Postal Code}{Country}
-\paperauthor{Sample~Author2}{Author2Email@email.edu}{ORCID_Or_Blank}{Author2 Institution}{Author2 Department}{City}{State/Province}{Postal Code}{Country}
-\paperauthor{Sample~Author3}{Author3Email@email.edu}{ORCID_Or_Blank}{Author3 Institution}{Author3 Department}{City}{State/Province}{Postal Code}{Country}
+\affil{$^2$Australian SKA Regional Centre (AusSRC), Curtin University, Kent Street, Bentley, WA 6102, Australia}
 
-% There should be one \aindex line (commented out) for each author. These are used to
-% build up the author index for the Proceedings. The surname must come first, followed by
-% initials. Note the use of ~ before each initial to control spacing.
-% The \author entries (see above) have surname last. These \aindex entries have
-% surname first.
-% The Aindex.py command willl create them for you after you have constructed the \author
-% The first entry should be the first author, for bold-facing the author index page-reference
+\affil{$^3$The Inter-University Institute for Data Intensive Astronomy (IDIA), Department of Astronomy, University of Cape Town, Private Bag X3, Rondebosch, 7701, South Africa}
 
-%\aindex{FistAuthor1,~S.~A.}
-%\aindex{Author2,~S.~B.}
-%\aindex{Author3,~S.}
+\affil{$^4$School of Science, Western Sydney University, Locked Bag 1797, Penrith, NSW 2751, Australia}
+
+\paperauthor{Chandra~Murugeshan}{}{}
+{Australian SKA Regional Centre}
+{The University of Western Australia}
+{Perth}{WA}{}{Australia}
+
+\paperauthor{Jordan~Collier}{}{}
+{Australian SKA Regional Centre}
+{Curtin University}
+{Perth}{WA}{}{Australia}
 
 
 \begin{abstract}
-This is the ADASS 2025 author template file.  This is based on the
-Astronomical Society of the Pacific (ASP) 2021 template, but has been
-modified to reflect the specific ADASS requirements.
+Multi-frequency radio continuum studies often require combining images from different surveys, telescopes, or frequency bands, each with different angular resolutions, pixel grids, image centres, and frequencies. These differences can make spectral analysis difficult to undertake and makes them prone to subtle systematic errors. We present a prototype workflow for generating science-ready spectral maps from heterogeneous radio continuum FITS images. This workflow provides a reproducible and adaptable framework for multi-frequency radio analysis, with the potential to be integrated into broader science platforms such as those being developed for SKA science.
 \end{abstract}
 
-% These lines show examples of subject index entries. At this stage these have to commented
-% out, and need to be on separate lines. Eventually, they will be automatically uncommented
-% and used to generate entries in the Subject Index at the end of the Proceedings volume.
-% Don't leave these in! - replace them with ones relevant to your paper.
-%\ssindex{FOOBAR!conference!ADASS 2019}
-%\ssindex{FOOBAR!organisations!ASP}
+% TODO: Add subject/software index terms after choosing valid ADASS keywords.
+\vspace{-0.8cm}
+\section{Introduction}
+The radio spectral index, $\alpha$, describes the dependence of flux density on observing frequency, for which we use the convention of $S_{\nu}\propto\nu^{\alpha}$. A spatially resolved spectral-index map measures this slope at every pixel position. Flat or steep spectra, as well as spectral curvature, can help constrain emission processes, the history of radiating particle populations, and interactions associated with radio jets, lobes, or galactic environments \citep{2013MNRAS.435.3353H}. Reliable pixel-to-pixel comparisons, however, require images to have a consistent angular resolution, WCS and image gridding. Convolving to a common angular resolution also helps to alleviate issues with artificial spectral steepening, whereby higher frequencies resolve out a fraction of the flux due to less complete sampling.
 
-% These lines show examples of ASCL index entries. At this stage these have to commented
-% out, and need to be on separate lines. Eventually, they will be automatically uncommented
-% and used to generate entries in the ASCL Index at the end of the Proceedings volume.
-% The ascl.py command will scan your paper on possible code names.
-% Don't leave these in! - replace them with ones relevant to your paper.
-%\ooindex{FOOBAR, ascl:1101.010}
+Multi-frequency inputs may originate from different sub-bands of one instrument or from distinct telescopes and surveys. Consequently, the restoring beams, pixel sizes, image footprints, WCS, and frequency sampling may differ, typically with non-linear intervals between frequency channels. Directly combining such images can lead to artificial spatial variations in fitted spectra. The workflow described here separates the problem into (i) spatial homogenization and cube construction and (ii) noise-aware spectral modeling (Fig.~\ref{fig:workflow}).
 
+\begin{figure}[!ht]
+\centering
+\includegraphics[width=.9\textwidth]{P414_f1.png}
+\caption{Two-stage workflow: beam and WCS homogenisation, followed by noise-aware spectral fitting. Quality-control warnings flag large frequency gaps and beam mismatches.}
+\label{fig:workflow}
+\end{figure}
 
-\section{The Template}
-To fill in this template, make sure that you read and follow the ASPCS Instructions for Authors and Editors available for download online. Further hints and tips for including graphics, tables, citations, and other formatting helps are available there. With this template, you should have received a copy of the specific ADASS manuscript instructions, and you should also read these.
+\section{Homogenising heterogeneous images}
+\label{sec:preprocess}
+The first stage of the notebook reads FITS images, their celestial WCS, central frequencies, and synthesised beam parameters. By default, the \texttt{radio\_beam} package is used to estimate a common encompassing elliptical Gaussian beam that all input beams can reach by convolution (left in Fig.~\ref{fig:beam_and_preprocess}), or a user-specified resolution. Each continuum image is convolved to that target resolution, then re-projected to a common WCS and pixel grid. The processing is based on widely used Python astronomy tools, including Astropy \citep{2022ApJ...935..167A} and the \texttt{reproject} package. Matching resolution and WCS permits consistent per-pixel comparison, although it does not by itself eliminate flux-scale calibration or differing interferometric spatial-frequency coverage.
 
-\subsection{The Author Checklist}
-The following checklist should be followed when writing a submission to a conference proceedings to be published by the ASP for ADASS. The references are to sections in the ADASS manuscript instructions.\footnote{Most URLs should be in a footnote like this one.  In this case, you can download the online material from \url{http://www.adass.org}.} 
+\begin{figure}[!ht]
+\centering
+\begin{minipage}[t]{.4\textwidth}
+%\centering
+\hspace{-0.5cm}
+\includegraphics[height=5cm, width=5cm]{P414_f6.png}
+\end{minipage}\hfill
+\begin{minipage}[t]{.4\textwidth}
+%\centering
+\hspace{-3.0cm}
+\includegraphics[height=5cm, width=8cm]{P414_f2.png}
+\end{minipage}
+\caption{Left: The synthesised beams of the input images (soild grey), best common elliptical (solid black) and the best common circular (dashed black) line, respectively. Right: LOFAR 124~MHz (top-left) and VLA 1.52~GHz (bottom-left) images before (left) and after (right) convolution to a common beam and reprojection to a common WCS.}
+\label{fig:beam_and_preprocess}
+\end{figure}
 
-\begin{itemize}
-\checklistitemize
+The matched images are stacked in frequency order into a multi-plane FITS image cube. An additional FITS binary-table extension records the channel centre frequencies and image metadata, including the original restoring beams, so that irregular frequency sampling is not lost. Configurable warnings identify unusually large frequency gaps and substantial differences in the original synthesised beams. The notebook is written to scale-up for input images beyond the small demonstration cutouts, subject to available computing and memory resources.
 
-\item References must all use BibTeX entries in a .bib file. No use of \verb"\bibitem"! (Even though some older ASP templates have them.) (See References.)
-\item All references must be cited in the text, usually using \verb"\citet" or \verb"\citep".  Do not use \verb"\cite". (See References.)
-\item No LaTeX warnings. Particularly, no overfull hboxes or unresolved references. (See LaTeX warnings and errors.)
-\item No use of \verb"\usepackage" except for \verb"\usepackage{asp2023}". (See LaTeX packages and commands.)
-\item No use of \verb"\renewcommand" or \verb"\renewenvironment". (See LaTeX packages and commands.)
-\item Arguments to \verb"\citep" etc., should use ADS type references where possible, fall back on <author><year> or something suitably unique if not. (See References.)
-\item References in the text are all generated automatically (using \verb"\citep" etc), not put in explicitly as ordinary text that just looks like a generated reference. (See References.)
-\item Definitely no LaTeX errors. (See LaTeX warnings and errors.)
-\item Paper is the right length. References don't spill over into one more page. (See Length of Paper.)
-\item Paper has an abstract. (See Length of Paper.)
-\item References are to things that actually exist and can be expected to continue to exist. Not papers ``in preparation'' or URLs for blog items. (See References.)
-\item Graphics files have to be .eps encapsulated Postscript format. Yes they do! Sorry, but they do. (See Figures.)
-\item Name all the files properly:- figures are <paper>\_f<n>.eps, eg O1-3\_f1.eps. Paper names use dashes not periods, O1-3.tex not O1.3.tex. Posters now use the same naming convention as oral papers, e.g.\ X3-21. (See File names and Paper IDs.)
-\item Figure captions should make sense if the figure is printed in monochrome - because it will be! (See Figures.)
-\item Figures are legible at the size ADASS Proceedings volumes are printed, which is quite small. (See Figures.)
-\item Copyright forms signed and filled out - don't use electronic signatures. (See Miscellany.)
-\item Author lists follow the correct format: comma separated, with an `and' for the final author. (See Authors and Affiliations.)
-\item The first author of the paper must be the person who presented the paper at the conference. (See Authors and Affiliations.)
-\item No repetition of affiliations - list each organisation once, with multiple e-mail addresses if you really must. (See Authors and Affiliations.)
-\item Running heads should fit in the same horizontal space as the text does, not pushing the page numbers over to the right. (See LaTeX warnings and errors.)
-\item Run through a spelling checker. (I know that can be tricky with LaTeX.) (See Content and Typesetting.)
-\item Proofread, or have the text proofread, to check for proper English usage. In particular, note that ``allows to'' is not conventional English, and English uses articles (`a',`an',`the') in places where other languages, particularly Eastern European languages, don't have them. (See Content and Typesetting.)
-\end{itemize}
+\section{Pixel-by-pixel spectral modelling}
+\label{sec:spectral}
+The second stage operates on the matched cube. Users specify the input cube, the model to fit, a masking strategy and threshold, and the minimum number of valid frequency samples for each fit. Optionally, the Python Blob Detection and Source Finder (PyBDSF; \citealt{2015ascl.soft02007M}) package estimates a spatially varying RMS map in every channel, and assembles this into an RMS cube. The analysis then forms spatially and spectrally dependent masks using a chosen signal-to-noise ratio or a fixed flux-density threshold.
 
-\section{Compiling}
-It is highly recommended that all figures be non-`eps' format, i.e., `png' or `jpg.'  For this case, compiling this article is done simply by using the command \texttt{pdflatex} at least twice on the command line from inside the same folder as the article LaTeX `.tex' file.  If there are references to `eps' image files, pdfLaTeX will not work, and the images should be converted to a non-`eps' type of image file format.
+Within the masked pixels, the measured spectral samples are fitted with a user-selected model, such as a power law, a broken power law, curved models or absorption models. Where RMS maps are provided, they supply per-channel measurement uncertainties for weighted fitting. The output products include fitted spectral parameters (the spectral index, break frequency, curvature or turnover frequency), associated uncertainty maps, and maps of a goodness of fit statistic, including reduced $\chi^2$ where applicable. Fit quality and uncertainty maps are intended to accompany the fitted parameters, rather than be treated as optional diagnostics.
 
-\section{Text}
-Sometimes you just need to have different styles of fonts.  \emph{Sometimes you just need to have different styles of fonts.} \textbf{Sometimes you just need to have different styles of fonts.}
+\vspace{-0.3cm}
+\section{Demonstration and discussion}
+The LOFAR/VLA example in Fig.~\ref{fig:beam_and_preprocess} illustrates the pre-processing step on images with different native resolutions and WCS. Figure~\ref{fig:maps} shows a sample spectral-index map and its corresponding uncertainty map. The maps encode the spectral behaviour across a diffuse radio source, enabling an analysis of the associated electron populations and any related spectral aging to be examined alongside their measurement uncertainties.
 
-Sometimes you just need to have different sizes of fonts.  {\small Sometimes you just need to have different sizes of fonts.} {\footnotesize Sometimes you just need to have different sizes of fonts.}  It would be very rare to require larger fonts within an ASP volume.
+\begin{figure}[!ht]
+\centering
+\includegraphics[width=.7\textwidth]{P414_f3.png}
+\caption{Example pixel-wise fit products: spectral-index map (left) and corresponding uncertainty map (right). The color-bars show the spectral index and the uncertainty on the fitted spectral index, respectively.}
+\label{fig:maps}
+\end{figure}
 
-Do \emph{not} reduce the size of the main text font to try to squeeze more content into the paper. It will be restored by the editors and the paper will be rejected as too long.
+A reduced-$\chi^2$ image and a diagnostic broken-power-law fit are shown in Fig.~\ref{fig:diagnostics}. Such products allow poorly constrained or poorly fitted regions to be identified before physical interpretation. In addition to WCS and beam matching, comparisons between telescopes must still consider different sampled spatial scales, flux-density calibration, and the frequency coverage available to constrain curved spectra. For broad or sparsely sampled frequency ranges, particular care is required when interpreting apparent spectral features.
 
-\section{Math}
-Sometimes authors include formulas inside the main text which should always be enclosed within \$ signs.  Look at the Pythagorean Formula $a^2 + b^2 = c^2$.
+\begin{figure}[!ht]
+\centering
+\begin{minipage}[t]{.53\textwidth}
+\centering
+\includegraphics[width=\linewidth]{P414_f4.png}
+\end{minipage}\hfill
+\begin{minipage}[t]{.43\textwidth}
+\centering
+\includegraphics[width=\linewidth]{P414_f5.png}
+\end{minipage}
+\caption{Fitting diagnostics: a reduced-$\chi^2$ map (left) and a diagnostic broken-power-law fit to radio continuum flux densities (right), displayed for the brightest pixel to verify the fitting process.}
+\label{fig:diagnostics}
+\end{figure}
 
-Sometimes authors include formulas on their own lines.  This example uses the \verb"displaymath" environment which does not include an equation number.  To include an equation number, use the \verb"equation" environment.
-\begin{displaymath}
-c = \sqrt{a^2 + b^2} \qquad \textrm{Pythagorean Theorem}
-\end{displaymath}
+\section{Conclusions and outlook}
+We have developed a reproducible workflow for spectral mapping with heterogeneous radio continuum FITS inputs. Automated beam matching, WCS re-projection, and explicit frequency metadata produce a consistent multi-frequency cube for subsequent pixel-wise modelling. The fitting stage adds configurable masking, optional channel-dependent RMS estimation, uncertainties, and goodness-of-fit diagnostics. Current demonstrations show the major intermediate and final products; future development will focus on broader validation, scaling to larger images, and integration with SKA science.
 
-\section{Lists}
-\label{ex_lists}
-There are a lot of ways to make lists including itemized lists with bullets, for which you use  (\verb"\begin{itemize}"), numbered lists (\verb"\begin{enumerate}"), and description lists (\verb"\begin{description}").  This is an example of an itemized list.
+\acknowledgements
+{\small This work was supported by the Australian SKA Regional Centre (AusSRC), Australia’s portion of the international SKA Regional Centre Network (SRCNet), funded by the Australian Government through the Department of Industry, Science, and Resources (DISR; grant SKARC000001). AusSRC is an equal collaboration between CSIRO – Australia’s national science agency, Curtin University, the Pawsey Supercomputing Research Centre, and the University of Western Australia. \par}
 
-\subsection{Itemized Lists}
-Here is an itemized list:
-\begin{itemize}
-\item Item 1
-\item Item 2
-\end{itemize}
-
-
-\section{Table}
-Here is an example table that has three colums with various justification and row spacing.
-
-\begin{table}[!ht]
-\caption{Tables in \LaTeXe}
-\smallskip
-\begin{center}
-{\small
-\begin{tabular}{llc}  % l = left, c = centered
-\tableline
-\noalign{\smallskip}
-First Column & Second Column & Third Column:\\
-\noalign{\smallskip}
-\tableline
-\noalign{\smallskip}
-First Row, First Column & First Row, Second Column & First Row, Third Column \\
-Second Row, First Column & Second Row, Second Column & Second Row, Third Column \\
-Third Row, First Column & Third Row, Second Column & Third Row, Third Column \\
-\noalign{\smallskip}
-\tableline % Sometimes you just need a line between table rows
-\noalign{\smallskip}
-Fourth Row, First Column & ~ & Fourth Row, Third Column \\ % Sometimes you have empty cells
-\noalign{\smallskip} % Sometimes you just need space between table rows
-Fifth Row First Column & Fifth Row, Second Column & Fifth Row, Third Column\\ % No \\ if the last row
-\noalign{\smallskip}
-\tableline\
-\end{tabular}
-}
-\end{center}
-\end{table}
-\noindent These tables can get a little messy, but this format is the most common.
-
-\section{Images}
-For some figures, see Figures \ref{ex_fig1}- \ref{ex_fig3}.
-
-These figures have been converted to the `png' image format.  Notice
-that the references to the figures do not need to include the file
-extension and that the pdfLaTeX compiler recognizes the non-`eps'
-image files.
-
- 
-\articlefigure[width=0.65\textwidth]{example.jpg}{ex_fig1}{Welcome to 1365.  Size adjusted to be a little smaller than full.}
-% It is possible to reduce the size of a figure among other changes (see the instructions).  Here is an example:
-% \articlefigure[width=.5\textwidth]{example_image}{ex_fig1_reduced}{Welcome to 1953 a little smaller.}
-
-\articlefiguretwo{example}{example}{ex_fig2}{Now there are two of them.  \emph{Left:} An image from long ago.  \emph{Right:} The same exact thing.}
-% There is a figure command allowing for three figures:
-% \articlefigurethree{example.eps}{example.eps}{example.eps}{ex_fig1_triple}{Now there are three of them.}
-
-\articlefigurefour{example}{example}{example}{example}{ex_fig3}{Now four of them?}
-
-\clearpage % To force this stuff to happen by this point in the text, otherwise these will probably end up after the references.
-
-There are also the landscape versions \verb"\articlelandscapefigure" and \\
-\verb"\articlelandscapefiguretwo" which are further described in the instructions.
-
-\section{References}
-References must be provided in BibTeX format, in a .bib file, and should usually be referenced using \verb"\citet" or \verb"\citep". The file example.bib supplied with this template is taken from an ADASS 2015 paper, and includes references to previous ADASS proceedings 
-\citep[such as][]{1999ASPC..172..487P} and to papers in what was then the current 2015 proceedings (e.g.\ \citet{O11-4_adassxxv}). Note that the `TBD' entries that appear for papers in the current proceedings will be dealt with by the ADASS editors when the final volume is produced. The example .bib file has a large number of references unused by this template file; such unused references have been left in as an example, but should be removed before a paper is submitted.
-
-\section{Conference Photographs}
-
-At the end of this template you may find a commented line with the bookpartphoto where the editors could decided to add a conference photo,
-might there be enough room at the end of your paper. Leave this comment in, do not supply your own photos in this paper but contact the editors
-if you have some interesting shots.
-
-\acknowledgements The ASP would like to thank the dedicated researchers who are publishing with the ASP.  It will make things a lot easier if you keep this text on the same line as the \verb"\acknowledgements" command. Place it just before the bibliography. It's optional of course.
-
-
-\bibliography{P414}  % For BibTex
-
-% if we have space left, we might add a conference photograph here. Leave commented for now.
-% \bookpartphoto[width=1.0\textwidth]{foobar.eps}{FooBar Photo (Photo: Any Photographer)}
-
+\bibliography{P414}
+%\bookpartphoto[width=1.0\textwidth]{foobar.eps}{FooBar Photo}
 \end{document}
